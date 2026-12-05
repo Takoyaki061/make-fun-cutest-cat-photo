@@ -209,14 +209,15 @@ def eye(c, cx, cy, r, iris):
 def kitten_face(c, cx, cy, s, fur=GINGER, fur_dark=GINGER_DARK,
                 iris=(176, 118, 34), bow=None, flop_left=False):
     """A big chubby kitten face, s = head half-width in output pixels."""
-    # ears (behind the head)
+    # ears (behind the head) — tall and upright so the silhouette reads
+    # "kitten" at a glance, not a round blob
     if flop_left:
         ear(c, cx - s * 1.05, cy - s * 0.55, cx - s * 0.62, cy - s * 0.55,
             s, fur)
     else:
-        ear(c, cx - s * 0.72, cy - s * 0.98, cx - s * 0.55, cy - s * 0.55,
+        ear(c, cx - s * 0.80, cy - s * 1.06, cx - s * 0.55, cy - s * 0.55,
             s, fur)
-    ear(c, cx + s * 0.72, cy - s * 0.98, cx + s * 0.55, cy - s * 0.55,
+    ear(c, cx + s * 0.80, cy - s * 1.06, cx + s * 0.55, cy - s * 0.55,
         s, fur)
     # head + chubby cheeks
     c.ellipse(cx, cy, s, s * 0.92, fur)
